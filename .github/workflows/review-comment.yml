@@ -1,0 +1,34 @@
+name: review-comment
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+      path:
+        description: File to comment on
+        required: true
+      line:
+        description: Line to comment on
+        required: true
+      body:
+        description: Comment text
+        required: true
+permissions:
+  pull-requests: write
+  contents: read
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ inputs.pr }}
+          FILE: ${{ inputs.path }}
+          LINE: ${{ inputs.line }}
+          BODY: ${{ inputs.body }}
+        run: |
+          sha=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" --jq .head.sha)
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/comments" \
+            -f body="$BODY" -f commit_id="$sha" -f path="$FILE" \
+            -F line="$LINE" -f side=RIGHT --jq '.html_url'
