@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 max_attempts() {
-	echo 3
+	echo "${MAX_ATTEMPTS:-3}"
 }
