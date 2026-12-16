@@ -54,5 +54,3 @@ if [[ -s "$log" ]]; then
 fi
 rm -f "$log"
 echo "ok: retry with MAX_ATTEMPTS=1 does not retry"
-echo "insights e2e: deliberate failure" >&2
-exit 1
