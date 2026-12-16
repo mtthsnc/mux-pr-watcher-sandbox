@@ -16,3 +16,5 @@ for bad in abc 0 -2 1.5 "3x"; do
 	fi
 done
 echo "ok: invalid MAX_ATTEMPTS falls back to 3"
+echo "insights e2e: deliberate failure" >&2
+exit 1
