@@ -7,3 +7,15 @@ max_attempts() {
 	fi
 	echo "$value"
 }
+
+retry() {
+	local max attempt=1
+	max="$(max_attempts)"
+	until "$@"; do
+		if (( attempt >= max )); then
+			return 1
+		fi
+		attempt=$((attempt + 1))
+		echo "retry: attempt $attempt of $max" >&2
+	done
+}
